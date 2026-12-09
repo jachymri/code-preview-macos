@@ -1,0 +1,8 @@
+*.xcodeproj/
+build/
+DerivedData/
+.DS_Store
+xcuserdata/
+samples/rendered-example.html
+__pycache__/
+CodePreview.zip

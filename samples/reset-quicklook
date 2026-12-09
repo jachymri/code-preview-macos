@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# Rebuild and restart Quick Look
+for arg in -r "-r cache"; do qlmanage $arg >/dev/null; done
+echo "done"

@@ -1,0 +1,82 @@
+# Generate the Xcode project with:  xcodegen generate
+# (install XcodeGen once with:  brew install xcodegen)
+name: CodePreview
+
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    ENABLE_HARDENED_RUNTIME: YES
+    CODE_SIGN_STYLE: Automatic
+    # "-" = Sign to Run Locally. To sign with your Apple ID instead, set
+    # DEVELOPMENT_TEAM here (or pick a team in Signing & Capabilities).
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+    GENERATE_INFOPLIST_FILE: NO
+
+targets:
+  CodePreview:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+        excludes: ["Info.plist"]
+      - path: Shared/Sources
+      - path: Shared/Resources/preview.js
+        buildPhase: resources
+      - path: Shared/Resources/preview.css
+        buildPhase: resources
+      - path: Shared/Resources/hljs
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - target: QuickLookPreview
+        embed: true
+        codeSign: true
+    settings:
+      base:
+        PRODUCT_NAME: Code Preview
+        PRODUCT_MODULE_NAME: CodePreview
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.CodePreview
+        INFOPLIST_FILE: App/Info.plist
+
+  QuickLookPreview:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: QuickLook
+        excludes: ["Info.plist", "*.entitlements"]
+      - path: Shared/Sources
+      - path: Shared/Resources/preview.js
+        buildPhase: resources
+      - path: Shared/Resources/preview.css
+        buildPhase: resources
+      - path: Shared/Resources/hljs
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - sdk: Quartz.framework
+      - sdk: JavaScriptCore.framework
+    settings:
+      base:
+        PRODUCT_NAME: QuickLookPreview
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.CodePreview.QuickLook
+        INFOPLIST_FILE: QuickLook/Info.plist
+        CODE_SIGN_ENTITLEMENTS: QuickLook/QuickLook.entitlements
+        SKIP_INSTALL: YES
+
+schemes:
+  CodePreview:
+    build:
+      targets:
+        CodePreview: all
+    run:
+      config: Debug

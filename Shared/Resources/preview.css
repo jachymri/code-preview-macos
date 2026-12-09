@@ -1,0 +1,173 @@
+/* Code Preview page style. Colours follow Xcode's default light and dark
+   themes so code reads the way it does in the editor most Mac developers
+   know. Every text colour is at least 4.5:1 against its background
+   (checked by tools/check_contrast.py). */
+
+:root {
+  --bg: #ffffff;
+  --text: #262626;
+  --gutter: #737378;
+  --rule: rgba(0, 0, 0, 0.08);
+  --keyword: #9b2393;
+  --string: #c41a16;
+  --number: #1c00cf;
+  --comment: #5d6c79;
+  --doc: #4a5560;
+  --type: #0b4f79;
+  --other-type: #3900a0;
+  --function: #0f68a0;
+  --other-function: #6c36a9;
+  --variable: #326d74;
+  --meta: #643820;
+  --attribute: #815f03;
+  --added: #1a7f37;
+  --added-bg: #e6ffec;
+  --removed: #b31d28;
+  --removed-bg: #ffebe9;
+  --selection: #b4d8fd;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --bg: #1f1f24;
+    --text: #dfdfe0;
+    --gutter: #8e8e93;
+    --rule: rgba(255, 255, 255, 0.1);
+    --keyword: #ff7ab2;
+    --string: #ff8170;
+    --number: #d9c97c;
+    --comment: #7f8c98;
+    --doc: #92a1b1;
+    --type: #5dd8ff;
+    --other-type: #dabaff;
+    --function: #41a1c0;
+    --other-function: #b281eb;
+    --variable: #67b7a4;
+    --meta: #fd8f3f;
+    --attribute: #cc9768;
+    --added: #7ee787;
+    --added-bg: rgba(46, 160, 67, 0.18);
+    --removed: #ffa198;
+    --removed-bg: rgba(248, 81, 73, 0.18);
+    --selection: #515b70;
+    color-scheme: dark;
+  }
+}
+
+/* Same as the media query above, forced when Swift knows the appearance. */
+:root.dark {
+  --bg: #1f1f24;
+  --text: #dfdfe0;
+  --gutter: #8e8e93;
+  --rule: rgba(255, 255, 255, 0.1);
+  --keyword: #ff7ab2;
+  --string: #ff8170;
+  --number: #d9c97c;
+  --comment: #7f8c98;
+  --doc: #92a1b1;
+  --type: #5dd8ff;
+  --other-type: #dabaff;
+  --function: #41a1c0;
+  --other-function: #b281eb;
+  --variable: #67b7a4;
+  --meta: #fd8f3f;
+  --attribute: #cc9768;
+  --added: #7ee787;
+  --added-bg: rgba(46, 160, 67, 0.18);
+  --removed: #ffa198;
+  --removed-bg: rgba(248, 81, 73, 0.18);
+  --selection: #515b70;
+  color-scheme: dark;
+}
+
+html { background: var(--bg); }
+
+body {
+  margin: 0;
+  padding: 0 0 24px;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-text-size-adjust: none;
+}
+
+::selection { background: var(--selection); }
+
+.meta {
+  font: 11px/1 -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--gutter);
+  padding: 14px 20px 12px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 10px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.meta .sep { padding: 0 7px; opacity: 0.7; }
+
+.code {
+  font: 13px/1.55 ui-monospace, "SF Mono", Menlo, monospace;
+  font-variant-ligatures: none;
+  tab-size: 4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  counter-reset: line;
+  padding: 0 20px 0 0;
+}
+
+/* One row per source line. The number is a generated counter, so selecting
+   and copying code never picks it up. Wrapped lines stay indented. */
+.l {
+  position: relative;
+  counter-increment: line;
+  padding-left: calc(var(--digits) * 1ch + 36px);
+  min-height: 1.55em;
+}
+
+.l::before {
+  content: counter(line);
+  position: absolute;
+  left: 0;
+  width: calc(var(--digits) * 1ch + 16px);
+  text-align: right;
+  color: var(--gutter);
+}
+
+.note {
+  font: 12px/1.4 -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--gutter);
+  margin: 16px 20px 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+/* highlight.js scopes, mapped to Xcode's categories. */
+.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-doctag,
+.hljs-meta .hljs-keyword { color: var(--keyword); font-weight: 600; }
+.hljs-string, .hljs-char, .hljs-template-tag,
+.hljs-selector-attr, .hljs-selector-pseudo { color: var(--string); }
+.hljs-regexp, .hljs-link { color: var(--string); }
+.hljs-number, .hljs-symbol, .hljs-bullet { color: var(--number); }
+.hljs-comment, .hljs-quote { color: var(--comment); font-style: normal; }
+.hljs-comment .hljs-doctag { color: var(--doc); font-weight: 600; }
+.hljs-title.class_, .hljs-title.class_.inherited__,
+.hljs-section, .hljs-selector-id { color: var(--type); font-weight: 600; }
+.hljs-type, .hljs-built_in, .hljs-selector-class { color: var(--other-type); }
+.hljs-title.function_, .hljs-title { color: var(--function); }
+.hljs-title.function_.invoke__ { color: var(--other-function); }
+.hljs-variable, .hljs-template-variable, .hljs-property, .hljs-params { color: var(--variable); }
+.hljs-variable.language_ { color: var(--keyword); font-weight: 600; }
+.hljs-attr, .hljs-attribute, .hljs-name { color: var(--variable); }
+.hljs-tag { color: var(--text); }
+.hljs-tag .hljs-name { color: var(--keyword); }
+.hljs-tag .hljs-attr { color: var(--attribute); }
+.hljs-meta, .hljs-meta .hljs-string { color: var(--meta); }
+.hljs-subst { color: var(--text); }
+.hljs-addition { color: var(--added); background: var(--added-bg); }
+.hljs-deletion { color: var(--removed); background: var(--removed-bg); }
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: 600; }
+
+/* The whole line gets the diff colour, not just the text. */
+.l:has(> .hljs-addition:only-child) { background: var(--added-bg); }
+.l:has(> .hljs-deletion:only-child) { background: var(--removed-bg); }
