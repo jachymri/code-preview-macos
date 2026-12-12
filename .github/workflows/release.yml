@@ -1,0 +1,36 @@
+# Builds the app on a GitHub-hosted Mac and publishes it as the "latest" release.
+name: Build app
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate Xcode project
+        run: brew install xcodegen && xcodegen generate
+
+      - name: Build
+        run: |
+          xcodebuild -project CodePreview.xcodeproj -scheme CodePreview \
+            -configuration Release -derivedDataPath build \
+            CODE_SIGN_IDENTITY=- ONLY_ACTIVE_ARCH=NO build
+
+      - name: Zip
+        run: ditto -c -k --keepParent "build/Build/Products/Release/Code Preview.app" CodePreview.zip
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest CodePreview.zip --title "Code Preview" \
+            --notes "Built from ${GITHUB_SHA::7}. Install instructions are in the README."
