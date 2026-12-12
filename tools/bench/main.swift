@@ -38,6 +38,31 @@ final class PageLoader: NSObject, WKNavigationDelegate {
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) { finished = true }
 }
 
+let experiments = ProcessInfo.processInfo.environment["EXPERIMENTS"] != nil
+
+/// Same page with one thing changed, to find out what WebKit is slow at.
+func runExperiments(_ html: String, name: String) {
+    let variants: [(String, (String) -> String)] = [
+        ("no wrapping", { $0.replacingOccurrences(of: "white-space: pre-wrap;", with: "white-space: pre;")
+                             .replacingOccurrences(of: "overflow-wrap: anywhere;", with: "") }),
+        ("no :has rules", { $0.replacingOccurrences(of: ".l:has(", with: ".x:has(") }),
+        ("no line numbers", { $0.replacingOccurrences(of: "content: counter(line);", with: "") }),
+        ("no position:relative", { $0.replacingOccurrences(of: "position: relative;", with: "")
+                                      .replacingOccurrences(of: "position: absolute;", with: "") }),
+        ("chunks + content-visibility", { page in
+            var parts = page.components(separatedBy: "<div class=\"l\">")
+            for i in stride(from: 1, to: parts.count, by: 500) {
+                parts[i] = (i > 1 ? "</section>" : "") + "<section style=\"content-visibility:auto;contain-intrinsic-size:auto 15000px\">" + parts[i]
+            }
+            return parts.joined(separator: "<div class=\"l\">").replacingOccurrences(of: "</main>", with: "</section></main>")
+        }),
+        ("baseline again", { $0 }),
+    ]
+    for (label, change) in variants {
+        print("|   ↳ \(name): \(label) | | | | | | \(fmt(loader.load(change(html)))) | |")
+    }
+}
+
 _ = NSApplication.shared
 let args = CommandLine.arguments
 guard args.count >= 3, let bundle = Bundle(path: args[1]) else {
@@ -70,4 +95,5 @@ for path in args.dropFirst(2) {
     let size = ByteCountFormatter.string(fromByteCount: Int64(bytes), countStyle: .file)
     let page = ByteCountFormatter.string(fromByteCount: Int64(html.utf8.count), countStyle: .file)
     print("| \(url.lastPathComponent) | \(size) | \(lines) | \(coloured) | \(fmt(build)) | \(page) | \(fmt(web)) | \(fmt(build + web)) |")
+    if experiments { runExperiments(html, name: url.lastPathComponent) }
 }

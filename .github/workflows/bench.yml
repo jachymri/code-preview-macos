@@ -43,5 +43,5 @@ jobs:
       - name: Run
         run: |
           cd files
-          ../bench ../res Example.swift typing.py topics.py react-dom.development.js three.module.min.js \
+          EXPERIMENTS=1 ../bench ../res Example.swift typing.py topics.py react-dom.development.js three.module.min.js \
             package-lock.json sqlite3.c access.log | tee -a "$GITHUB_STEP_SUMMARY"
