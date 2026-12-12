@@ -1,0 +1,47 @@
+# Measures preview speed on big, real-world files. Run it from the Actions tab.
+name: Benchmark
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ["tools/bench/**", ".github/workflows/bench.yml", "Shared/**"]
+
+jobs:
+  bench:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch test files
+        run: |
+          mkdir -p files && cd files
+          get() { curl -fsSL "$2" -o "$1" || echo "could not fetch $1"; }
+          get typing.py         https://raw.githubusercontent.com/python/cpython/v3.13.0/Lib/typing.py
+          get topics.py         https://raw.githubusercontent.com/python/cpython/v3.13.0/Lib/pydoc_data/topics.py
+          get react-dom.development.js https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.development.js
+          get three.module.min.js https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js
+          get package-lock.json https://raw.githubusercontent.com/npm/cli/v10.9.0/package-lock.json
+          curl -fsSL https://www.sqlite.org/2024/sqlite-amalgamation-3460000.zip -o s.zip && unzip -qj s.zip '*/sqlite3.c' && rm s.zip
+          python3 - <<'PY'
+          import random
+          random.seed(1)
+          paths = ["/", "/api/users", "/api/orders?page=2", "/static/app.js", "/login", "/healthz"]
+          with open("access.log", "w") as f:
+              for i in range(60000):
+                  f.write(f'10.0.{random.randint(0,255)}.{random.randint(1,254)} - - [12/Dec/2026:10:{i//3600%60:02d}:{i%60:02d} +0000] '
+                          f'"GET {random.choice(paths)} HTTP/1.1" {random.choice([200,200,200,304,404,500])} {random.randint(200,90000)} '
+                          f'"-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"\n')
+          PY
+          cp ../samples/Example.swift .
+          ls -la
+
+      - name: Build benchmark
+        run: |
+          mkdir -p res && cp Shared/Resources/preview.js Shared/Resources/preview.css res/ && cp -R Shared/Resources/hljs res/
+          swiftc -O -swift-version 5 Shared/Sources/*.swift tools/bench/main.swift -o bench
+
+      - name: Run
+        run: |
+          cd files
+          ../bench ../res Example.swift typing.py topics.py react-dom.development.js three.module.min.js \
+            package-lock.json sqlite3.c access.log | tee -a "$GITHUB_STEP_SUMMARY"
