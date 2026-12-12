@@ -6,7 +6,17 @@ Code Preview is a small macOS app with a Quick Look extension, in the spirit of 
 
 Requires macOS 14 Sonoma or later.
 
-## Build
+## Install
+
+Paste this into Terminal. It downloads the latest build into Applications and opens it:
+
+```bash
+curl -fL https://github.com/jachymri/code-preview-macos/releases/latest/download/CodePreview.zip -o /tmp/CodePreview.zip && ditto -x -k /tmp/CodePreview.zip /Applications && open "/Applications/Code Preview.app"
+```
+
+Then click **Open System Settings** in the app, turn on **Code Preview**, and press Space on a code file in Finder.
+
+## Build it yourself
 
 You need Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen), which turns `project.yml` into the Xcode project.
 
