@@ -6,6 +6,9 @@ var CodePreview = (function () {
 
   var MAX_LINES = 20000;          // beyond this, show the start and say so
   var MAX_HIGHLIGHT_CHARS = 400000; // beyond this, skip colouring (keeps previews instant)
+  // Beyond this, use the flat layout: one block of numbers beside one block of
+  // code, no wrapping. A box per line takes WebKit seconds at 20,000 lines.
+  var MAX_ROW_LINES = 5000;
 
   // Filled in by CodeRenderer from hljs/aliases.json: name or alias -> grammar file.
   var aliases = {};
@@ -163,10 +166,20 @@ var CodePreview = (function () {
     }
 
     var htmlLines = splitLines(body);
-    var rows = new Array(htmlLines.length);
-    for (var i = 0; i < htmlLines.length; i++) {
-      var l = htmlLines[i];
-      rows[i] = '<div class="l">' + (isBlank(l) ? l + "<br>" : l) + "</div>";
+    var digits = String(htmlLines.length).length;
+    var main;
+    if (htmlLines.length > MAX_ROW_LINES) {
+      var numbers = new Array(htmlLines.length);
+      for (var n = 0; n < numbers.length; n++) numbers[n] = n + 1;
+      main = '<main class="flat"><pre class="gutter" aria-hidden="true">' + numbers.join("\n") +
+        '</pre><pre class="code">' + htmlLines.join("\n") + "</pre></main>";
+    } else {
+      var rows = new Array(htmlLines.length);
+      for (var i = 0; i < htmlLines.length; i++) {
+        var l = htmlLines[i];
+        rows[i] = '<div class="l">' + (isBlank(l) ? l + "<br>" : l) + "</div>";
+      }
+      main = '<main class="code rows" style="--digits:' + digits + '">' + rows.join("") + "</main>";
     }
 
     var meta = [displayName(language), formatCount(totalLines) + (totalLines === 1 ? " line" : " lines")];
@@ -180,14 +193,13 @@ var CodePreview = (function () {
       note = '<p class="note">This file is large, so it’s shown without colours.</p>';
     }
 
-    var digits = String(htmlLines.length).length;
     var themeClass = o.theme === "dark" || o.theme === "light" ? ' class="' + o.theme + '"' : "";
 
     return "<!doctype html><html" + themeClass + "><head><meta charset=\"utf-8\">" +
       '<meta name="color-scheme" content="light dark">' +
       "<style>" + (o.css || "") + "</style></head><body>" +
       '<header class="meta">' + meta.map(escapeHTML).join('<span class="sep">·</span>') + "</header>" +
-      '<main class="code" style="--digits:' + digits + '">' + rows.join("") + "</main>" +
+      main +
       note + "</body></html>";
   }
 

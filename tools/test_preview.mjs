@@ -79,7 +79,10 @@ assert.ok(plain.includes("Plain Text"));
 // Long files are cut, with a note.
 const long = Array.from({ length: 20005 }, (_, i) => `line ${i}`).join("\n");
 const longPage = CP.renderPage(long, { language: "plaintext" });
-assert.equal((longPage.match(/<div class="l">/g) || []).length, 20000);
+assert.equal((longPage.match(/<div class="l">/g) || []).length, 0, "big files use the flat layout");
+assert.ok(longPage.includes('<pre class="gutter" aria-hidden="true">1\n2\n'));
+assert.ok(longPage.includes("\n20000</pre>"));
+assert.ok(longPage.includes("line 19999</pre>"));
 assert.ok(longPage.includes("Showing the first 20,000 lines"));
 assert.ok(longPage.includes("20,005 lines"));
 

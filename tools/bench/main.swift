@@ -11,11 +11,15 @@ func ms(since start: UInt64) -> Double { Double(now() - start) / 1e6 }
 func fmt(_ v: Double) -> String { String(format: "%.0f", v) }
 
 final class PageLoader: NSObject, WKNavigationDelegate {
-    let web = WKWebView(frame: NSRect(x: 0, y: 0, width: 860, height: 640))
+    private var web = WKWebView(frame: NSRect(x: 0, y: 0, width: 860, height: 640))
     private var finished = false
 
+    /// Best of two loads, each in a fresh web view (like each Quick Look window).
+    func load(_ html: String) -> Double { min(loadOnce(html), loadOnce(html)) }
+
     /// Load the page, then ask for its height so layout has definitely run.
-    func load(_ html: String) -> Double {
+    func loadOnce(_ html: String) -> Double {
+        web = WKWebView(frame: NSRect(x: 0, y: 0, width: 860, height: 640))
         finished = false
         web.navigationDelegate = self
         let start = now()
@@ -78,8 +82,8 @@ start = now()
 _ = loader.load(warm)
 print("WebKit start-up: \(fmt(ms(since: start))) ms\n")
 
-print("| File | Size | Lines | Colours | Build page (ms) | Page size | WebKit load + layout (ms) | Total (ms) |")
-print("|---|---|---|---|---|---|---|---|")
+print("| File | Size | Lines | Colours | Layout | Build page (ms) | Page size | WebKit load + layout (ms) | Total (ms) |")
+print("|---|---|---|---|---|---|---|---|---|")
 for path in args.dropFirst(2) {
     let url = URL(fileURLWithPath: path)
     let bytes = (try? FileManager.default.attributesOfItem(atPath: path)[.size] as? Int) ?? 0
@@ -87,13 +91,14 @@ for path in args.dropFirst(2) {
     let lines = text.reduce(into: 0) { n, c in if c == "\n" { n += 1 } }
     start = now()
     guard let html = try? renderer.renderPage(for: url, appearance: .light) else {
-        print("| \(url.lastPathComponent) | – | – | binary | – | – | – | – |"); continue
+        print("| \(url.lastPathComponent) | – | – | binary | – | – | – | – | – |"); continue
     }
     let build = ms(since: start)
     let coloured = html.contains("class=\"hljs-") ? "yes" : (html.contains("without colours") ? "no (too big)" : "no")
+    let layout = html.contains("class=\"flat\"") ? "flat" : "rows"
     let web = loader.load(html)
     let size = ByteCountFormatter.string(fromByteCount: Int64(bytes), countStyle: .file)
     let page = ByteCountFormatter.string(fromByteCount: Int64(html.utf8.count), countStyle: .file)
-    print("| \(url.lastPathComponent) | \(size) | \(lines) | \(coloured) | \(fmt(build)) | \(page) | \(fmt(web)) | \(fmt(build + web)) |")
+    print("| \(url.lastPathComponent) | \(size) | \(lines) | \(coloured) | \(layout) | \(fmt(build)) | \(page) | \(fmt(web)) | \(fmt(build + web)) |")
     if experiments { runExperiments(html, name: url.lastPathComponent) }
 }

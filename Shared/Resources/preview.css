@@ -109,11 +109,34 @@ body {
   font: 13px/1.55 ui-monospace, "SF Mono", Menlo, monospace;
   font-variant-ligatures: none;
   tab-size: 4;
+  margin: 0;
+  padding: 0 20px 0 0;
+}
+
+.rows {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   counter-reset: line;
-  padding: 0 20px 0 0;
 }
+
+/* Big files: numbers and code side by side as two plain text blocks. */
+.flat {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+}
+
+.flat .gutter {
+  margin: 0;
+  padding: 0 20px 0 16px;
+  font: 13px/1.55 ui-monospace, "SF Mono", Menlo, monospace;
+  text-align: right;
+  color: var(--gutter);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.flat .code { white-space: pre; }
 
 /* One row per source line. The number is a generated counter, so selecting
    and copying code never picks it up. Wrapped lines stay indented.
