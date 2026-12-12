@@ -32,7 +32,8 @@ jobs:
                           f'"GET {random.choice(paths)} HTTP/1.1" {random.choice([200,200,200,304,404,500])} {random.randint(200,90000)} '
                           f'"-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"\n')
           PY
-          cp ../samples/Example.swift .
+          cp ../samples/Example.swift ../README.md ../App/Info.plist .
+          plutil -convert binary1 -o Binary.plist ../App/Info.plist
           ls -la
 
       - name: Build benchmark
@@ -43,5 +44,5 @@ jobs:
       - name: Run
         run: |
           cd files
-          EXPERIMENTS=1 ../bench ../res Example.swift typing.py topics.py react-dom.development.js three.module.min.js \
+          ../bench ../res Example.swift README.md Info.plist Binary.plist typing.py topics.py react-dom.development.js three.module.min.js \
             package-lock.json sqlite3.c access.log | tee -a "$GITHUB_STEP_SUMMARY"

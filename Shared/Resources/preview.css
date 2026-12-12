@@ -116,9 +116,10 @@ body {
 }
 
 /* One row per source line. The number is a generated counter, so selecting
-   and copying code never picks it up. Wrapped lines stay indented. */
+   and copying code never picks it up. Wrapped lines stay indented.
+   The number sits in the row's left padding through a negative margin rather
+   than absolute positioning, which made WebKit take seconds on 20,000 lines. */
 .l {
-  position: relative;
   counter-increment: line;
   padding-left: calc(var(--digits) * 1ch + 36px);
   min-height: 1.55em;
@@ -126,9 +127,10 @@ body {
 
 .l::before {
   content: counter(line);
-  position: absolute;
-  left: 0;
+  display: inline-block;
   width: calc(var(--digits) * 1ch + 16px);
+  margin-left: calc(var(--digits) * -1ch - 36px);
+  margin-right: 20px;
   text-align: right;
   color: var(--gutter);
 }

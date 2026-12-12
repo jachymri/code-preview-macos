@@ -14,4 +14,7 @@ do { _ = try FileLoader.load(write("bin", Data([0x7F,0x45,0x4C,0x46,0,0,1]))); c
 var big = Data(repeating: 0x61, count: FileLoader.maxBytes - 1); big.append(contentsOf: [0xC3, 0xA9, 0x61])
 let f = try! FileLoader.load(write("big.txt", big))
 check(f.truncated && f.text.count == FileLoader.maxBytes - 1 && f.byteCount == big.count, "truncate at char boundary")
+let bplist = try! PropertyListSerialization.data(fromPropertyList: ["Name": "Code Preview", "Count": 3], format: .binary, options: 0)
+let pl = try! FileLoader.load(write("Info.plist", bplist)).text
+check(pl.contains("<key>Name</key>") && pl.contains("<string>Code Preview</string>"), "binary plist shown as XML")
 print("FileLoader: all tests passed")

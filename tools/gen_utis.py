@@ -13,9 +13,9 @@ not by conformance, so "every code file" has to be spelled out:
            also accepts the dynamic "dyn.*" type the system would otherwise
            assign, in case another app's declaration is what's in effect.
 
-Left out on purpose: types macOS already previews well and that are often
-binary or tabular (property lists, CSV/TSV, HTML, Markdown). The goal is to
-replace blank icons, not working previews.
+Text-like formats macOS or other apps already preview (Markdown, HTML,
+CSV/TSV, property lists) are included too, so every technical file looks the
+same. Binary property lists are converted to XML by FileLoader.
 
 Run after editing the lists:  python3 tools/gen_utis.py
 """
@@ -39,6 +39,10 @@ com.apple.rez-source com.apple.xcode.strings-text com.apple.xcode.entitlements-p
 com.apple.dt.document.scheme com.apple.metal-source
 com.apple.interfacebuilder.document.cocoa com.apple.dt.interfacebuilder.document.storyboard
 com.microsoft.csharp-source
+net.daringfireball.markdown public.html public.xhtml
+public.comma-separated-values-text public.tab-separated-values-text public.delimited-values-text
+public.utf8-tab-separated-values-text public.utf8-plain-text public.utf16-plain-text
+com.apple.property-list com.apple.xcode.configsettings com.apple.ical.ics
 """.split()
 
 THIRD = """
@@ -125,6 +129,21 @@ IMPORTS = [
     ("app.codepreview.applescript", "AppleScript source", "applescript"),
     ("app.codepreview.wgsl", "WGSL shader", "wgsl"),
     ("app.codepreview.asm", "Assembly source", "asm nasm"),
+    ("app.codepreview.markdown", "Markdown document", "md markdown mdown mkd mkdn mdx"),
+    ("app.codepreview.csv", "Delimited text", "csv tsv psv"),
+    ("app.codepreview.rst", "reStructuredText document", "rst"),
+    ("app.codepreview.asciidoc", "AsciiDoc document", "adoc asciidoc"),
+    ("app.codepreview.org", "Org document", "org"),
+    ("app.codepreview.jsonl", "JSON data", "jsonl ndjson geojson har sarif"),
+    ("app.codepreview.xml-data", "XML document", "xsd xsl xslt gpx kml"),
+    ("app.codepreview.xcconfig", "Xcode build settings", "xcconfig"),
+    ("app.codepreview.pbxproj", "Xcode project data", "pbxproj"),
+    ("app.codepreview.subtitles", "Subtitles", "srt vtt"),
+    ("app.codepreview.starlark", "Bazel build file", "bzl bazel star"),
+    ("app.codepreview.ruby-spec", "Ruby package spec", "gemspec podspec"),
+    ("app.codepreview.wat", "WebAssembly text", "wat wast"),
+    ("app.codepreview.llvm", "LLVM IR", "ll"),
+    ("app.codepreview.bibtex", "BibTeX database", "bib"),
 ]
 
 B32 = "abcdefghkmnpqrstuvwxyz0123456789"

@@ -84,6 +84,18 @@
 				<string>com.apple.interfacebuilder.document.cocoa</string>
 				<string>com.apple.dt.interfacebuilder.document.storyboard</string>
 				<string>com.microsoft.csharp-source</string>
+				<string>net.daringfireball.markdown</string>
+				<string>public.html</string>
+				<string>public.xhtml</string>
+				<string>public.comma-separated-values-text</string>
+				<string>public.tab-separated-values-text</string>
+				<string>public.delimited-values-text</string>
+				<string>public.utf8-tab-separated-values-text</string>
+				<string>public.utf8-plain-text</string>
+				<string>public.utf16-plain-text</string>
+				<string>com.apple.property-list</string>
+				<string>com.apple.xcode.configsettings</string>
+				<string>com.apple.ical.ics</string>
 				<string>com.microsoft.typescript</string>
 				<string>com.microsoft.typescript-jsx</string>
 				<string>com.microsoft.f-sharp</string>
@@ -164,6 +176,21 @@
 				<string>app.codepreview.applescript</string>
 				<string>app.codepreview.wgsl</string>
 				<string>app.codepreview.asm</string>
+				<string>app.codepreview.markdown</string>
+				<string>app.codepreview.csv</string>
+				<string>app.codepreview.rst</string>
+				<string>app.codepreview.asciidoc</string>
+				<string>app.codepreview.org</string>
+				<string>app.codepreview.jsonl</string>
+				<string>app.codepreview.xml-data</string>
+				<string>app.codepreview.xcconfig</string>
+				<string>app.codepreview.pbxproj</string>
+				<string>app.codepreview.subtitles</string>
+				<string>app.codepreview.starlark</string>
+				<string>app.codepreview.ruby-spec</string>
+				<string>app.codepreview.wat</string>
+				<string>app.codepreview.llvm</string>
+				<string>app.codepreview.bibtex</string>
 				<string>dyn.ah62d4rv4ge8047dx</string>
 				<string>dyn.ah62d4rv4ge80g7dx</string>
 				<string>dyn.ah62d4rv4ge81k652</string>
@@ -278,6 +305,42 @@
 				<string>dyn.ah62d4rv4ge81s35xru</string>
 				<string>dyn.ah62d4rv4ge80c65r</string>
 				<string>dyn.ah62d4rv4ge8062pxry</string>
+				<string>dyn.ah62d4rv4ge8043a</string>
+				<string>dyn.ah62d4rv4ge8042pwrrwg875s</string>
+				<string>dyn.ah62d4rv4ge8043dts71a</string>
+				<string>dyn.ah62d4rv4ge80445e</string>
+				<string>dyn.ah62d4rv4ge80445er2</string>
+				<string>dyn.ah62d4rv4ge8043d2</string>
+				<string>dyn.ah62d4rv4ge80g650</string>
+				<string>dyn.ah62d4rv4ge81k650</string>
+				<string>dyn.ah62d4rv4ge81a650</string>
+				<string>dyn.ah62d4rv4ge81e65y</string>
+				<string>dyn.ah62d4rv4ge80c3dtqq</string>
+				<string>dyn.ah62d4rv4ge80c65drfy0k55d</string>
+				<string>dyn.ah62d4rv4ge8086xh</string>
+				<string>dyn.ah62d4rv4ge80y65tr30a</string>
+				<string>dyn.ah62d4rv4ge8063dnsr106</string>
+				<string>dyn.ah62d4rv4ge80s3ptrm3085u</string>
+				<string>dyn.ah62d4rv4ge80u2pw</string>
+				<string>dyn.ah62d4rv4ge81g2pwrfxa</string>
+				<string>dyn.ah62d4rv4ge81u65e</string>
+				<string>dyn.ah62d4rv4ge81u65q</string>
+				<string>dyn.ah62d4rv4ge81u65qsu</string>
+				<string>dyn.ah62d4rv4ge80s6d2</string>
+				<string>dyn.ah62d4rv4ge8005pq</string>
+				<string>dyn.ah62d4rv4ge81u25dr71gq4ph</string>
+				<string>dyn.ah62d4rv4ge81a2x2sb3g84u</string>
+				<string>dyn.ah62d4rv4ge81g6xy</string>
+				<string>dyn.ah62d4rv4ge81q7dy</string>
+				<string>dyn.ah62d4rv4ge80e8xq</string>
+				<string>dyn.ah62d4rv4ge80e2p4qz0a</string>
+				<string>dyn.ah62d4rv4ge81g7dbsk</string>
+				<string>dyn.ah62d4rv4ge80s3prsr2gn22</string>
+				<string>dyn.ah62d4rv4ge81a55esr2gn22</string>
+				<string>dyn.ah62d4rv4ge81s2py</string>
+				<string>dyn.ah62d4rv4ge81s2pxsu</string>
+				<string>dyn.ah62d4rv4ge8025a</string>
+				<string>dyn.ah62d4rv4ge80e4pc</string>
 			</array>
 		</dict>
 		<key>NSExtensionPointIdentifier</key>

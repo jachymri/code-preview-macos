@@ -43,6 +43,13 @@ var CodePreview = (function () {
     "vert": "glsl", "frag": "glsl", "geom": "glsl", "comp": "glsl", "wgsl": "rust",
     "metal": "cpp", "hlsl": "cpp", "cu": "cpp", "cuh": "cpp", "ino": "arduino",
     "sol": "javascript", "prisma": "graphql", "tfvars": "ini", "tf": "ini", "hcl": "ini",
+    "mdown": "markdown", "mkd": "markdown", "mkdn": "markdown", "mdx": "markdown",
+    "jsonl": "json", "ndjson": "json", "geojson": "json", "har": "json", "sarif": "json",
+    "xsd": "xml", "xsl": "xml", "xslt": "xml", "gpx": "xml", "kml": "xml",
+    "xcconfig": "ini", "bzl": "python", "bazel": "python", "star": "python",
+    "gemspec": "ruby", "podspec": "ruby", "wat": "wasm", "wast": "wasm", "ll": "llvm", "bib": "latex",
+    "csv": "plaintext", "tsv": "plaintext", "psv": "plaintext", "rst": "plaintext", "org": "plaintext",
+    "srt": "plaintext", "vtt": "plaintext", "ics": "plaintext", "pbxproj": "plaintext",
     "lock": "plaintext", "log": "plaintext", "txt": "plaintext", "text": "plaintext",
     "strings": "plaintext", "nasm": "x86asm", "asm": "x86asm", "s": "armasm"
   };

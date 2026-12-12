@@ -33,6 +33,13 @@ enum FileLoader {
     static func decode(_ data: Data, truncated: Bool) -> String? {
         if data.isEmpty { return "" }
 
+        // Binary property lists are shown as the XML they stand for.
+        if !truncated, data.starts(with: Array("bplist00".utf8)),
+           let plist = try? PropertyListSerialization.propertyList(from: data, format: nil),
+           let xml = try? PropertyListSerialization.data(fromPropertyList: plist, format: .xml, options: 0) {
+            return String(data: xml, encoding: .utf8)
+        }
+
         // UTF-16 with a byte-order mark (some Windows and Xcode .strings files).
         if data.starts(with: [0xFF, 0xFE]) || data.starts(with: [0xFE, 0xFF]) {
             return String(data: data, encoding: .utf16)
