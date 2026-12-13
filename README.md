@@ -22,6 +22,8 @@ curl -fL https://github.com/jachymri/code-preview-macos/releases/latest/download
 
 Open Code Preview, click **Open System Settings**, turn on **Code Preview**, and press Space on a code file in Finder.
 
+Long lines wrap by default. To scroll sideways instead, open Code Preview › Settings (⌘,) and turn off **Wrap long lines**.
+
 ## Build it yourself
 
 You need Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen), which turns `project.yml` into the Xcode project.
