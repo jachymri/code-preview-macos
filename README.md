@@ -8,13 +8,19 @@ Requires macOS 14 Sonoma or later.
 
 ## Install
 
-Paste this into Terminal. It downloads the latest build into Applications and opens it:
+With [Homebrew](https://brew.sh):
+
+```bash
+brew install --cask jachymri/tap/code-preview
+```
+
+Or without Homebrew, paste this into Terminal. It downloads the latest build into Applications and opens it:
 
 ```bash
 curl -fL https://github.com/jachymri/code-preview-macos/releases/latest/download/CodePreview.zip -o /tmp/CodePreview.zip && ditto -x -k /tmp/CodePreview.zip /Applications && open "/Applications/Code Preview.app"
 ```
 
-Then click **Open System Settings** in the app, turn on **Code Preview**, and press Space on a code file in Finder.
+Open Code Preview, click **Open System Settings**, turn on **Code Preview**, and press Space on a code file in Finder.
 
 ## Build it yourself
 
