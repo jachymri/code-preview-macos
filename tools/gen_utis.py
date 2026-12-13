@@ -43,6 +43,8 @@ net.daringfireball.markdown public.html public.xhtml
 public.comma-separated-values-text public.tab-separated-values-text public.delimited-values-text
 public.utf8-tab-separated-values-text public.utf8-plain-text public.utf16-plain-text
 com.apple.property-list com.apple.xcode.configsettings com.apple.ical.ics
+public.tsx public.jsx public.typescript public.typescript-source public.javascript-source
+public.rust-source public.go-source public.kotlin-source public.markdown public.sql public.lua-script
 """.split()
 
 THIRD = """

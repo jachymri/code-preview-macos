@@ -96,6 +96,17 @@
 				<string>com.apple.property-list</string>
 				<string>com.apple.xcode.configsettings</string>
 				<string>com.apple.ical.ics</string>
+				<string>public.tsx</string>
+				<string>public.jsx</string>
+				<string>public.typescript</string>
+				<string>public.typescript-source</string>
+				<string>public.javascript-source</string>
+				<string>public.rust-source</string>
+				<string>public.go-source</string>
+				<string>public.kotlin-source</string>
+				<string>public.markdown</string>
+				<string>public.sql</string>
+				<string>public.lua-script</string>
 				<string>com.microsoft.typescript</string>
 				<string>com.microsoft.typescript-jsx</string>
 				<string>com.microsoft.f-sharp</string>
