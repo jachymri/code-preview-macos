@@ -27,14 +27,15 @@ final class CodeRenderer: @unchecked Sendable {
     // MARK: - Public
 
     /// Throws `FileLoader.Error.binary` for files that aren't text.
-    func renderPage(for url: URL, appearance: Appearance) throws -> String {
+    func renderPage(for url: URL, appearance: Appearance, wrap: Bool = true) throws -> String {
         let file = try FileLoader.load(url)
         return renderPage(
             text: file.text,
             filename: url.lastPathComponent,
             size: ByteCountFormatter.string(fromByteCount: Int64(file.byteCount), countStyle: .file),
             truncated: file.truncated,
-            appearance: appearance
+            appearance: appearance,
+            wrap: wrap
         )
     }
 
@@ -43,7 +44,8 @@ final class CodeRenderer: @unchecked Sendable {
         filename: String,
         size: String? = nil,
         truncated: Bool = false,
-        appearance: Appearance
+        appearance: Appearance,
+        wrap: Bool = true
     ) -> String {
         queue.sync {
             guard let preview = loadContext()?.objectForKeyedSubscript("CodePreview"), preview.isObject else {
@@ -58,6 +60,7 @@ final class CodeRenderer: @unchecked Sendable {
                 "css": css,
                 "theme": appearance.rawValue,
                 "truncated": truncated,
+                "wrap": wrap,
             ]
             if let size { options["size"] = size }
 

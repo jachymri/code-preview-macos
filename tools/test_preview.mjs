@@ -86,6 +86,10 @@ assert.ok(longPage.includes("line 19999</pre>"));
 assert.ok(longPage.includes("Showing the first 20,000 lines"));
 assert.ok(longPage.includes("20,005 lines"));
 
+// Wrapping can be turned off
+assert.ok(CP.renderPage("a\n", { language: "plaintext" }).includes('class="code rows"'), "wraps by default");
+assert.ok(CP.renderPage("a\n", { language: "plaintext", wrap: false }).includes('class="code rows nowrap"'), "no-wrap class");
+
 // CRLF line endings
 assert.equal((CP.renderPage("a\r\nb\r\n", { language: "plaintext" }).match(/<div class="l">/g) || []).length, 2);
 

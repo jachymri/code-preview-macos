@@ -179,7 +179,7 @@ var CodePreview = (function () {
         var l = htmlLines[i];
         rows[i] = '<div class="l">' + (isBlank(l) ? l + "<br>" : l) + "</div>";
       }
-      main = '<main class="code rows" style="--digits:' + digits + '">' + rows.join("") + "</main>";
+      main = '<main class="code rows' + (o.wrap === false ? " nowrap" : "") + '" style="--digits:' + digits + '">' + rows.join("") + "</main>";
     }
 
     var meta = [displayName(language), formatCount(totalLines) + (totalLines === 1 ? " line" : " lines")];

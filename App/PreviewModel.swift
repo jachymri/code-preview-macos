@@ -10,6 +10,7 @@ final class PreviewModel {
     private(set) var html = ""
     private(set) var errorMessage: String?
     private var request = 0
+    private var currentURL: URL?
 
     private init() {
         showSample()
@@ -17,20 +18,30 @@ final class PreviewModel {
 
     func showSample() {
         request += 1
+        currentURL = nil
         fileName = Sample.fileName
         errorMessage = nil
-        html = CodeRenderer.shared.renderPage(text: Sample.code, filename: Sample.fileName, appearance: .automatic)
+        html = CodeRenderer.shared.renderPage(
+            text: Sample.code, filename: Sample.fileName, appearance: .automatic, wrap: PreviewSettings.wrapLines
+        )
+    }
+
+    /// Render the current file again, after a setting changed.
+    func refresh() {
+        if let currentURL { open(currentURL) } else { showSample() }
     }
 
     func open(_ url: URL) {
         request += 1
         let current = request
+        currentURL = url
         fileName = url.lastPathComponent
+        let wrap = PreviewSettings.wrapLines
 
         Task {
             // Large files can take a moment to colour; keep the window responsive.
             let result = await Task.detached(priority: .userInitiated) {
-                Result { try CodeRenderer.shared.renderPage(for: url, appearance: .automatic) }
+                Result { try CodeRenderer.shared.renderPage(for: url, appearance: .automatic, wrap: wrap) }
             }.value
             guard current == request else { return } // a newer file was opened meanwhile
 

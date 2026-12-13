@@ -17,6 +17,28 @@ struct CodePreviewApp: App {
                 Button("Show Sample") { PreviewModel.shared.showSample() }
             }
         }
+
+        Settings {
+            SettingsView()
+        }
+    }
+}
+
+struct SettingsView: View {
+    @AppStorage(PreviewSettings.wrapLinesKey) private var wrapLines = true
+
+    var body: some View {
+        Form {
+            Toggle("Wrap long lines", isOn: $wrapLines)
+            Text("When off, long lines stay on one line and you scroll sideways to read them. Files over 5,000 lines never wrap.")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .formStyle(.grouped)
+        .frame(width: 420)
+        .fixedSize(horizontal: false, vertical: true)
+        .onChange(of: wrapLines) { PreviewModel.shared.refresh() }
     }
 }
 

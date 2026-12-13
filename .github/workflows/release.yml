@@ -24,6 +24,9 @@ jobs:
             -configuration Release -derivedDataPath build \
             CODE_SIGN_IDENTITY=- ONLY_ACTIVE_ARCH=NO build
 
+      - name: Show extension entitlements
+        run: codesign -d --entitlements - "build/Build/Products/Release/Code Preview.app/Contents/PlugIns/QuickLookPreview.appex"
+
       - name: Zip
         run: ditto -c -k --keepParent "build/Build/Products/Release/Code Preview.app" CodePreview.zip
 

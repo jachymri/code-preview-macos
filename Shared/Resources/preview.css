@@ -119,6 +119,14 @@ body {
   counter-reset: line;
 }
 
+/* Wrapping turned off in Settings: long lines scroll sideways. */
+.rows.nowrap {
+  white-space: pre;
+  overflow-wrap: normal;
+  width: max-content;
+  min-width: 100%;
+}
+
 /* Big files: numbers and code side by side as two plain text blocks. */
 .flat {
   display: flex;

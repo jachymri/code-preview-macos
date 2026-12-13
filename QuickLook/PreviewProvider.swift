@@ -16,7 +16,8 @@ final class PreviewProvider: QLPreviewProvider, QLPreviewingController {
         // Binary files throw; Quick Look should then show its standard preview.
         let html = try CodeRenderer.shared.renderPage(
             for: request.fileURL,
-            appearance: isDark ? .dark : .automatic
+            appearance: isDark ? .dark : .automatic,
+            wrap: PreviewSettings.wrapLines
         )
 
         return QLPreviewReply(
