@@ -74,7 +74,7 @@ To support another extension, add it to `IMPORTS` in `tools/gen_utis.py` and run
 
 ## Known limits
 
-Markdown, HTML, CSV and property lists are shown as source, like everything else (binary property lists are converted to XML). If another installed app also previews Markdown, macOS picks one of the two; turn the other off in the same Quick Look list in System Settings. `.ts` files can't be previewed. macOS reserves that extension for MPEG transport-stream video, and its built-in type wins over anything an app declares. `.tsx`, `.mts` and `.cts` are fine. Files with an unusual extension that another installed app has declared as something other than text may also keep their old preview. A Quick Look window that's already open doesn't change colours if you switch between Light and Dark; reopen it.
+Markdown, HTML, CSV and property lists are shown as source, like everything else (binary property lists are converted to XML). If another installed app also previews Markdown, macOS picks one of the two; turn the other off in the same Quick Look list in System Settings. macOS types every `.ts` file as MPEG transport-stream video, so the extension claims that type too: TypeScript files get a code preview, while real `.ts` videos (binary) lose their video preview. Files with an unusual extension that another installed app has declared as something other than text may also keep their old preview. A Quick Look window that's already open doesn't change colours if you switch between Light and Dark; reopen it.
 
 ## Development
 

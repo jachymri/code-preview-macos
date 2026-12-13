@@ -134,6 +134,7 @@
 				<string>org.arduino.ino-source</string>
 				<string>org.asm.source</string>
 				<string>org.nim-lang.source</string>
+				<string>public.mpeg-2-transport-stream</string>
 				<string>com.facebook.javascript-jsx</string>
 				<string>app.codepreview.javascript-module</string>
 				<string>org.elixir-lang.source</string>

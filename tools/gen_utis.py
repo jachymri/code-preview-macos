@@ -57,6 +57,13 @@ org.n8gray.bat org.n8gray.ini-source com.barebones.bbedit.scss-source com.barebo
 org.tug.tex org.tug.latex org.arduino.ino-source org.asm.source org.nim-lang.source
 """.split()
 
+# Claimed by the Quick Look extension only (not the app's document types).
+# .ts is typed by macOS as MPEG transport-stream video; claiming it gives
+# TypeScript files a preview. Real video .ts files are binary and get declined.
+QL_ONLY = """
+public.mpeg-2-transport-stream
+""".split()
+
 # (identifier, description, extensions)
 IMPORTS = [
     ("com.microsoft.typescript", "TypeScript source", "mts cts"),
@@ -175,7 +182,7 @@ def main():
         for uti, desc, exts in IMPORTS
     ]
     ql_types = unique(
-        SYSTEM + THIRD + [u for u, _, _ in IMPORTS]
+        SYSTEM + THIRD + QL_ONLY + [u for u, _, _ in IMPORTS]
         + [dyn_uti(e) for _, _, exts in IMPORTS for e in exts.split()]
     )
 
